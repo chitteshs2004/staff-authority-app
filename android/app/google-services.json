@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "178440686191",
+    "project_id": "stdreport",
+    "storage_bucket": "stdreport.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:178440686191:android:0b0e73bb197d48e3371b9a",
+        "android_client_info": {
+          "package_name": "com.example.student_issue_reporter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "178440686191-ssf65i22emdqjqnd1htnlbtf4ksti371.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.student_issue_reporter",
+            "certificate_hash": "604afee59987f85edd51d9923c86817d5ef93d8c"
+          }
+        },
+        {
+          "client_id": "178440686191-07s3a4c7dsjn2qcbj2k7oomrrdv2rdmc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBF2RBqyCUdIPuKEsWADp8gEZUUaSKcTC4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "178440686191-07s3a4c7dsjn2qcbj2k7oomrrdv2rdmc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "178440686191-2t21fch6m7v82v3g711h1g58htiq1uho.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.stdreportmac.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

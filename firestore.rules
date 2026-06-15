@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ==================== USER DATA ====================
+    // Users can read and write their own user document
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null;
+    }
+    
+    // ==================== STAFF MEMBERS ====================
+    // All authenticated users can read staff members
+    // Only admins can write (for now, allow authenticated users to initialize)
+    match /staff_members/{staffId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+    
+    // ==================== ALL REPORTS (Central Collection) ====================
+    // Students can read their own reports
+    // Students can create reports
+    // Staff can read all reports (future: filter by their staffId)
+    match /all_reports/{reportId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null;
+    }
+    
+    // ==================== STAFF-SPECIFIC REPORTS ====================
+    // Each staff member has their own subcollection of reports
+    // staff_reports/{staffId}/reports/{reportId}
+    match /staff_reports/{staffId} {
+      // Allow read/write access to the staff document itself
+      allow read, write: if request.auth != null;
+      
+      // Reports subcollection under each staff member
+      match /reports/{reportId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null;
+        allow update: if request.auth != null;
+        allow delete: if request.auth != null;
+      }
+    }
+  }
+}
